@@ -25,7 +25,7 @@ jobs:
       - run: npx cap sync android
       - name: Buat Keystore Otomatis
         run: |
-          keytool -genkeypair -keystore android/app/kamus-korea.keystore -alias kamuskey -keyalg RSA -keysize 2048 -validity 3650 -storepass MBS12345 -keypass MBS12345 -d "CN=MBS"
+          keytool -genkeypair -keystore android/app/kamus-korea.keystore -alias kamuskey -keyalg RSA -keysize 2048 -validity 3650 -storepass MBS12345 -keypass MBS12345 -dname "CN=MBS"
           echo "=== COPY BASE64 INI ==="
           base64 -w 0 android/app/kamus-korea.keystore
           echo ""

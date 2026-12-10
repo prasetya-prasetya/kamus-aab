@@ -26,14 +26,16 @@ jobs:
       - name: Buat Keystore Otomatis
         run: |
           keytool -genkeypair -keystore android/app/kamus-korea.keystore -alias kamuskey -keyalg RSA -keysize 2048 -validity 3650 -storepass MBS12345 -keypass MBS12345 -dname "CN=MBS"
+          ls -lh android/app/*.keystore
           echo "=== COPY BASE64 INI ==="
           base64 -w 0 android/app/kamus-korea.keystore
           echo ""
       - name: Build Signed AAB
         run: |
+          ls -lh android/app/*.keystore
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease -Pandroid.injected.signing.store.file=app/kamus-korea.keystore -Pandroid.injected.signing.store.password=MBS12345 -Pandroid.injected.signing.key.alias=kamuskey -Pandroid.injected.signing.key.password=MBS12345
+          ./gradlew bundleRelease -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/android/app/kamus-korea.keystore -Pandroid.injected.signing.store.password=MBS12345 -Pandroid.injected.signing.key.alias=kamuskey -Pandroid.injected.signing.key.password=MBS12345
       - uses: actions/upload-artifact@v4
         with:
           name: kamus-korea-signed-aab

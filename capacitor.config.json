@@ -1,0 +1,10 @@
+{
+  "appId": "com.mbs.kamuskorea",
+  "appName": "Kamus Korea MBS",
+  "webDir": ".",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "TextToSpeech": { "enabled": true }
+  },
+  "android": { "allowMixedContent": true }
+}

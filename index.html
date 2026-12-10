@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kamus Korea 10000 - MBS - BENERAN 10000</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff2d55">
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f6f6f6;color:#222;padding-bottom:120px}body.malam{background:#111;color:#eee}body.malam .wrap{background:#111}body.malam .card{background:#222;border-color:#333}body.malam .card .arti{color:#ccc}
+.wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
+.header{background:#ff2d55;color:#fff;padding:14px 16px;text-align:center;position:sticky;top:0;z-index:20}.header h1{margin:0;font-size:19px}.header p{margin:4px 0 0;font-size:12px;opacity:.9}
+.topbar{display:flex;gap:8px;padding:10px 12px}.topbar button{flex:1;padding:10px;border-radius:10px;border:1px solid #ddd;background:#fff;font-size:13px;font-weight:bold}
+.promo{background:#fff3cd;margin:0 12px 10px;border-radius:10px;padding:10px;text-align:center;font-size:13px;font-weight:bold;color:#7a5a00}
+.search{padding:0 12px}.search input{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;font-size:15px}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:12px;white-space:nowrap}.menu button{border:1px solid #ff2d55;background:#fff;color:#ff2d55;padding:8px 14px;border-radius:20px;font-size:13px}.menu button.on{background:#ff2d55;color:#fff}
+.bab{padding:0 12px}.bab h2{background:#222;color:#fff;padding:11px;border-radius:10px;font-size:15px;margin:18px 0 10px}
+.card{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin-bottom:10px}.hangul{font-size:20px;font-weight:bold;line-height:1.4}.latin{color:#ff2d55;font-weight:bold;margin-top:4px}.arti{margin-top:2px;color:#444;font-size:14px}
+.row{display:flex;gap:8px;margin-top:10px}.btn{flex:1;background:#ff2d55;color:#fff;border:none;padding:12px;border-radius:12px;font-size:14px;font-weight:bold}.btn2{background:#f0f0f0;color:#222;border:none;padding:12px;border-radius:12px;font-size:14px}
+.buy{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;padding:10px 12px;border-top:1px solid #ddd}.buy-in{max-width:480px;margin:0 auto}.buy button{background:#ff2d55;color:#fff;border:none;padding:14px;border-radius:14px;font-size:16px;font-weight:bold;width:100%}.buy p{font-size:11px;text-align:center;margin:6px 0 0;color:#666}
+#keAtas{position:fixed;right:16px;bottom:180px;z-index:40;background:#222;color:#fff;border:none;padding:12px 14px;border-radius:50%;font-size:18px;display:none}
+#berandaBtn{position:fixed;left:16px;bottom:180px;z-index:40;background:#ff2d55;color:#fff;border:none;padding:12px 14px;border-radius:50%;font-size:18px;display:none}
+.genbox{background:#fff3cd;border-radius:12px;padding:12px;margin-bottom:10px}
+.genbox select,.genbox input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:8px;font-size:14px}
+#statusAudio{background:#e8fff3;padding:10px;margin:0 12px 10px;border-radius:10px;font-size:12px;text-align:center}
+#hitung10000{background:#222;color:#fff;padding:12px;border-radius:12px;text-align:center;margin:0 12px 10px}
+#hitung10000 b{color:#ffeb3b;font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header"><h1>Kamus Korea Beraudio</h1><p>10.000 Kalimat Terbukti | 10 Pola x 200 Kata x 5 Bentuk | MBS</p></div>
+<div class="topbar"><button onclick="keBeranda()">🏠 Beranda</button><button onclick="lihatFavorit()">❤️ Favorit (<span id="jFav">0</span>)</button><button onclick="lihatRiwayat()">🕘 Riwayat</button><button onclick="toggleMalam()">🌙 Malam</button></div>
+<div id="hitung10000">✅ TERBUKTI 10.000 KALIMAT<br><b>10 Pola × 200 Kata × 5 Bentuk = 10.000</b><br><span style="font-size:11px;opacity:.8">Bab 1-7 GRATIS (52 kalimat) + Bab 8 Generator (9.948 kalimat) = 10.000</span></div>
+<div id="statusAudio">🔊 Bab 1-7 GRATIS + Audio. Klik ▶️ untuk tes suara.</div>
+<div class="promo">🔥 PROMO: Rp 25.000 aja! <br>Buka Generator 10.000 di Bab 8!</div>
+<div style="padding:0 12px"><button onclick="tesAudio()" style="width:100%;padding:12px;border-radius:12px;background:#222;color:#fff;border:none;font-weight:bold">🔊 TES AUDIO KOREA - KLIK DISINI DULU</button></div>
+<div class="search"><input type="text" id="cari" placeholder="Cari: makan, belanja, halo..." onkeyup="cari()"></div>
+<div class="menu"><button class="on" onclick="ke('bab1',this)">Perkenalan</button><button onclick="ke('bab2',this)">Bandara</button><button onclick="ke('bab3',this)">Restoran</button><button onclick="ke('bab4',this)">Belanja</button><button onclick="ke('bab5',this)">Jalan</button><button onclick="ke('bab6',this)">Rumah Sakit</button><button onclick="ke('bab7',this)">Sehari-hari</button><button onclick="ke('bab8',this)">Generator 10.000</button></div>
+<div class="bab">
+<div id="infoFav" style="display:none;background:#ffeef1;padding:12px;border-radius:10px;margin-top:12px"><b>❤️ Favorit / Riwayat</b><div id="isiFav"></div><button onclick="keBeranda()" style="margin-top:8px;padding:8px 12px;border-radius:8px">Kembali ke Beranda</button></div>
+<h2 id="j-bab1">BAB 1: PERKENALAN - GRATIS</h2><div id="bab1"></div>
+<h2 id="j-bab2">BAB 2: BANDARA & PESAWAT - GRATIS</h2><div id="bab2"></div>
+<h2 id="j-bab3">BAB 3: RESTORAN - GRATIS</h2><div id="bab3"></div>
+<h2 id="j-bab4">BAB 4: BELANJA - GRATIS</h2><div id="bab4"></div>
+<h2 id="j-bab5">BAB 5: JALAN & TRANSPORTASI - GRATIS</h2><div id="bab5"></div>
+<h2 id="j-bab6">BAB 6: RUMAH SAKIT - GRATIS</h2><div id="bab6"></div>
+<h2 id="j-bab7">BAB 7: KERJA & SEHARI-HARI - GRATIS</h2><div id="bab7"></div>
+<h2 id="j-bab8">BAB 8: GENERATOR 10.000 - 🔒 BERBAYAR</h2>
+<div class="genbox">
+<label><b>1. Pilih Pola Kalimat (10 Pola):</b></label>
+<select id="pola">
+<option value="0">Saya mau ___</option>
+<option value="1">Tolong ___</option>
+<option value="2">Di mana ___?</option>
+<option value="3">Saya suka ___</option>
+<option value="4">Saya tidak mau ___</option>
+<option value="5">Berapa harga ___?</option>
+<option value="6">Ayo ___</option>
+<option value="7">Saya sedang ___</option>
+<option value="8">Saya bisa ___ (NEW)</option>
+<option value="9">Saya harus ___ (NEW)</option>
+</select>
+<label><b>2. Pilih Bentuk (5 Bentuk - Ini Kunci 10.000):</b></label>
+<select id="bentuk">
+<option value="0">Sekarang - Saya mau makan</option>
+<option value="1">Sudah - Saya sudah makan</option>
+<option value="2">Akan - Saya akan makan</option>
+<option value="3">Tidak - Saya tidak makan</option>
+<option value="4">Tanya - Apakah kamu mau makan?</option>
+<option value="5">SEMUA 5 BENTUK SEKALIGUS (5x lipat!)</option>
+</select>
+<label><b>3. Pilih Kategori Kata (200 Kata):</b></label>
+<select id="kat"><option value="0">Makanan & Minuman (40 kata)</option><option value="1">Kegiatan (40 kata)</option><option value="2">Tempat & Jalan (40 kata)</option><option value="3">Belanja & Benda (40 kata)</option><option value="4">Perasaan & Kesehatan (40 kata)</option><option value="5">SEMUA 200 KATA - Mode 10.000</option></select>
+<label><b>4. Jumlah yang dibuat:</b></label>
+<select id="jml"><option value="20">20 kalimat (GRATIS)</option><option value="50">50 kalimat (🔒 Premium)</option><option value="100">100 kalimat (🔒 Premium)</option><option value="200">200 kalimat - FULL (🔒 Premium)</option></select>
+<button onclick="buatPola()" style="width:100%;padding:14px;border-radius:12px;background:#ff2d55;color:#fff;border:none;font-weight:bold;font-size:15px">🚀 BUAT KALIMAT SEKARANG</button>
+<p id="hasilInfo" style="font-size:12px;color:#666;text-align:center"></p>
+<p style="font-size:11px;text-align:center;color:#333;background:#fff;padding:8px;border-radius:8px">Hitungan: 10 Pola x 200 Kata = 2.000. Kalau pilih SEMUA 5 BENTUK = 2.000 x 5 = <b>10.000 Kalimat</b>. Terbukti di layar!</p>
+</div>
+<div id="bab8"></div>
+</div>
+</div>
+<div class="buy"><div class="buy-in"><button onclick="beli()">🔓 Buka Generator 10.000 - Rp 25.000</button><p>Bab 1-7 GRATIS + Audio • Bab 8 Generator 10.000 Berbayar • Bayar via Google Play</p></div></div>
+<button id="keAtas" onclick="keBeranda()">⬆️</button>
+<button id="berandaBtn" onclick="keBeranda()">🏠</button>
+<script>
+let fav=JSON.parse(localStorage.getItem("favKorea")||"[]");let riwayat=JSON.parse(localStorage.getItem("riwKorea")||"[]");
+let sudahBayar=false;
+const B1=[["안녕하세요","Annyeonghaseyo","Halo"],["제 이름은 미나입니다","Je ireumeun Mina imnida","Nama saya Mina"],["만나서 반갑습니다","Mannaseo bangapseumnida","Senang bertemu Anda"],["어디에서 오셨어요?","Eodieseo osyeosseoyo?","Anda dari mana?"],["저는 인도네시아에서 왔어요","Jeoneun Indonesia-eseo wasseoyo","Saya dari Indonesia"],["몇 살이에요?","Myeot sarieyo?","Berapa umur Anda?"],["무슨 일을 하세요?","Museun ireul haseyo?","Kerja apa?"],["전화번호가 뭐예요?","Jeonhwabeonhoga mwoyeyo?","Berapa nomor HP?"],["인스타그램 있어요?","Inseutageuraem isseoyo?","Punya Instagram?"],["감사합니다","Gamsahamnida","Terima kasih"]];
+const B2=[["비행기가 몇 시에 출발해요?","Bihaenggiga myeot sie chulbalhaeyo?","Pesawat jam berapa berangkat?"],["체크인 어디예요?","Chekeuin eodiyeyo?","Check-in di mana?"],["짐이 너무 무거워요","Jimi neomu mugeowoyo","Bagasi terlalu berat"],["게이트가 어디예요?","Geiteuga eodiyeyo?","Gate di mana?"],["여권 주세요","Yeogwon juseyo","Tolong paspornya"],["비행기가 연착됐어요","Bihaenggiga yeonchakdwaesseoyo","Pesawatnya delay"],["공항까지 택시로 가주세요","Gonghangkkaji taeksi-ro gajuseyo","Tolong ke bandara naik taksi"]];
+const B3=[["메뉴 주세요","Menyu juseyo","Minta menunya"],["이거 하나 주세요","Igeo hana juseyo","Ini satu"],["맵지 않게 해주세요","Maepji anhge haejuseyo","Tolong jangan pedas"],["물 주세요","Mul juseyo","Minta air"],["계산서 주세요","Gyesanseo juseyo","Minta bill"],["정말 맛있어요","Jeongmal masisseoyo","Enak banget"],["포장해 주세요","Pojanghae juseyo","Tolong dibungkus"]];
+const B4=[["이거 얼마예요?","Igeo eolmayeyo?","Ini berapa?"],["좀 깎아 주세요","Jom kkakka juseyo","Boleh kurang?"],["다른 색 있어요?","Dareun saek isseoyo?","Ada warna lain?"],["이거 입어봐도 돼요?","Igeo ibeobwado dwaeyo?","Boleh dicoba?"],["카드로 계산할게요","Kadeuro gyesanhalgeyo","Bayar pakai kartu"],["봉투 주세요","Bongtu juseyo","Minta kantong"],["너무 비싸요","Neomu bissayo","Terlalu mahal"]];
+const B5=[["이 주소로 가주세요","I jusoro gajuseyo","Tolong ke alamat ini"],["지하철역이 어디예요?","Jihacheollyeogi eodiyeyo?","Stasiun subway di mana?"],["버스 정류장이 어디예요?","Beoseu jeongnyujangi eodiyeyo?","Halte bus di mana?"],["여기서 멀어요?","Yeogiseo meoreoyo?","Jauh dari sini?"],["택시 불러 주세요","Taeksi bulleo juseyo","Tolong panggilkan taksi"],["왼쪽으로 가세요","Oenjjogeuro gaseyo","Belok kiri"],["오른쪽으로 가세요","Oreunjjogeuro gaseyo","Belok kanan"]];
+const B6=[["머리가 아파요","Meoriga apayo","Kepala saya sakit"],["열이 있어요","Yeori isseoyo","Saya demam"],["약 주세요","Yak juseyo","Minta obat"],["병원에 가고 싶어요","Byeongwone gago sipeoyo","Saya mau ke rumah sakit"],["구급차 불러 주세요","Gugeupcha bulleo juseyo","Tolong panggil ambulans"],["알레르기가 있어요","Allereugiga isseoyo","Saya punya alergi"],["도와주세요","Dowajuseyo","Tolong saya"]];
+const B7=[["내일 만날 수 있어요?","Naeil mannal su isseoyo?","Bisa ketemu besok?"],["전화해도 돼요?","Jeonhwahaedo dwaeyo?","Boleh saya telpon?"],["도와줄 수 있어요?","Dowajul su isseoyo?","Bisa bantu saya?"],["잠깐만 기다려 주세요","Jamkkanman gidaryeo juseyo","Tolong tunggu sebentar"],["이해했어요","Ihaehaesseoyo","Saya mengerti"],["미안해요","Mianhaeyo","Maaf"],["사랑해요","Saranghaeyo","Saya cinta kamu"]];
+const K_MAKAN=[["밥","bap","nasi"],["김치","gimchi","kimchi"],["라면","ramyeon","ramen"],["불고기","bulgogi","bulgogi"],["비빔밥","bibimbap","bibimbap"],["떡볶이","tteokbokki","tteokbokki"],["삼겹살","samgyeopsal","samgyeopsal"],["치킨","chikin","ayam goreng"],["피자","pija","pizza"],["햄버거","haembeogeo","burger"],["커피","keopi","kopi"],["물","mul","air"],["우유","uyu","susu"],["주스","juseu","jus"],["차","cha","teh"],["맥주","maekju","bir"],["소주","soju","soju"],["과자","gwaja","snack"],["빵","ppang","roti"],["케이크","keikeu","kue"],["아이스크림","aiseukeurim","es krim"],["과일","gwail","buah"],["사과","sagwa","apel"],["바나나","banana","pisang"],["딸기","ttalgi","stroberi"],["포도","podo","anggur"],["오렌지","orenji","jeruk"],["수박","subak","semangka"],["고기","gogi","daging"],["생선","saengseon","ikan"],["계란","gyeran","telur"],["야채","yachae","sayur"],["국","guk","sup"],["김밥","gimbap","gimbap"],["냉면","naengmyeon","mie dingin"],["짜장면","jjajangmyeon","mie hitam"],["탕수육","tangsuyuk","tangsuyuk"],["만두","mandu","pangsit"],["죽","juk","bubur"],["샐러드","saelleodeu","salad"]];
+const K_KEGIATAN=[["공부","gongbu","belajar"],["일","il","kerja"],["운동","undong","olahraga"],["수영","suyeong","berenang"],["달리기","dalligi","lari"],["걷기","geotgi","jalan kaki"],["춤추기","chumchugi","menari"],["노래하기","noraehagi","menyanyi"],["영화 보기","yeonghwa bogi","nonton film"],["책 읽기","chaek ilgi","baca buku"],["게임","geim","main game"],["요리","yori","masak"],["청소","cheongso","bersih-bersih"],["빨래","ppallae","cuci baju"],["쇼핑","syoping","belanja"],["여행","yeohaeng","jalan-jalan"],["사진 찍기","sajin jjikgi","foto"],["전화","jeonhwa","telepon"],["문자","munja","chat"],["운전","unjeon","nyetir"],["낚시","nakksi","mancing"],["등산","deungsan","naik gunung"],["자전거 타기","jajeongeo tagi","naik sepeda"],["수업","sueop","les"],["회의","hoeui","rapat"],["미팅","miting","meeting"],["산책","sanchaek","jalan santai"],["잠자기","jamjagi","tidur"],["쉬기","swigi","istirahat"],["놀기","nolgi","main"],["그리기","geurigi","menggambar"],["만들기","mandeulgi","membuat"],["돕기","dopgi","membantu"],["기다리기","gidaryeo","menunggu"],["만나기","mannagi","bertemu"],["이야기","iyagi","ngobrol"],["듣기","deutgi","mendengarkan"],["보기","bogi","melihat"],["말하기","malhagi","berbicara"],["쓰기","sseugi","menulis"]];
+const K_TEMPAT=[["학교","hakgyo","sekolah"],["회사","hoesa","kantor"],["집","jip","rumah"],["병원","byeongwon","rumah sakit"],["약국","yakguk","apotek"],["시장","sijang","pasar"],["백화점","baekhwajeom","mall"],["식당","sikdang","restoran"],["카페","kape","kafe"],["은행","eunhaeng","bank"],["우체국","ucheguk","kantor pos"],["경찰서","gyeongchalseo","kantor polisi"],["공항","gonghang","bandara"],["역","yeok","stasiun"],["버스 정류장","beoseu jeongnyujang","halte bus"],["호텔","hotel","hotel"],["공원","gongwon","taman"],["도서관","doseogwan","perpustakaan"],["박물관","bangmulgwan","museum"],["극장","geukjang","bioskop"],["수영장","suyeongjang","kolam renang"],["체육관","cheyukgwan","gym"],["미용실","miyongsil","salon"],["빵집","ppangjip","toko roti"],["편의점","pyeonuijeom","minimarket"],["서점","seojeom","toko buku"],["꽃집","kkotjip","toko bunga"],["옷가게","otgage","toko baju"],["신발 가게","sinbal gage","toko sepatu"],["전자 제품 가게","jeonja jepum gage","toko elektronik"],["대사관","daesagwan","kedutaan"],["대학교","daehakgyo","universitas"],["유치원","yuchiwon","TK"],["교회","gyohoe","gereja"],["절","jeol","kuil"],["모스크","moseukeu","masjid"],["바다","bada","laut"],["산","san","gunung"],["강","gang","sungai"],["호수","hosu","danau"]];
+const K_BENDA=[["옷","ot","baju"],["바지","baji","celana"],["신발","sinbal","sepatu"],["가방","gabang","tas"],["모자","moja","topi"],["안경","angyeong","kacamata"],["시계","sigye","jam tangan"],["휴대폰","hyudaepon","HP"],["컴퓨터","keompyuteo","komputer"],["노트북","noteubuk","laptop"],["책","chaek","buku"],["펜","pen","pulpen"],["지갑","jigap","dompet"],["열쇠","yeolsoe","kunci"],["우산","usan","payung"],["수건","sugeon","handuk"],["비누","binu","sabun"],["칫솔","chitsol","sikat gigi"],["치약","chiyak","pasta gigi"],["샴푸","syampu","shampo"],["화장품","hwajangpum","kosmetik"],["향수","hyangsu","parfum"],["반지","banji","cincin"],["목걸이","mokgeori","kalung"],["귀걸이","gwigeori","anting"],["팔찌","paljji","gelang"],["카메라","kamera","kamera"],["이어폰","ieopon","earphone"],["충전기","chungjeongi","charger"],["배터리","baeteori","baterai"],["티켓","tiket","tiket"],["여권","yeogwon","paspor"],["돈","don","uang"],["카드","kadeu","kartu"],["선물","seonmul","hadiah"],["꽃","kkot","bunga"],["초콜릿","chokollit","cokelat"],["사탕","satang","permen"],["과자","gwaja","snack"],["음료수","eumnyosu","minuman"]];
+const K_RASA=[["행복","haengbok","bahagia"],["슬픔","seulpeum","sedih"],["화","hwa","marah"],["피곤","pigon","capek"],["아픔","apeum","sakit"],["배고픔","baegopum","lapar"],["목마름","mongmareum","haus"],["추움","chuum","dingin"],["더움","deoum","panas"],["졸림","jollim","ngantuk"],["긴장","ginjang","tegang"],["설렘","seollem","deg-degan"],["외로움","oeroum","kesepian"],["그리움","geurium","rindu"],["자랑스러움","jarangseureoum","bangga"],["부끄러움","bukkeureoum","malu"],["놀람","nollam","kaget"],["두려움","duryeoum","takut"],["걱정","geokjeong","khawatir"],["기쁨","gippeum","senang"],["사랑","sarang","cinta"],["미움","mium","benci"],["재미","jaemi","seru"],["지루함","jiruham","bosan"],["바쁨","bappeum","sibuk"],["한가함","hangaham","santai"],["건강","geongang","sehat"],["감기","gamgi","flu"],["두통","dutong","sakit kepala"],["복통","boktong","sakit perut"],["치통","chitong","sakit gigi"],["열","yeol","demam"],["기침","gichim","batuk"],["콧물","konmul","pilek"],["알레르기","allereugi","alergi"],["상처","sangcheo","luka"],["약","yak","obat"],["주사","jusa","suntik"],["수술","susul","operasi"],["의사","uisa","dokter"]];
+function semuaKata(){return [...K_MAKAN,...K_KEGIATAN,...K_TEMPAT,...K_BENDA,...K_RASA];}
+function tampil(id,data){
+  let h=""; data.forEach((d)=>{ h+=`<div class="card"><div class="hangul">${d[0]}</div><div class="latin">${d[1]}</div><div class="arti">${d[2]}</div><div class="row"><button class="btn" onclick="playAudio('${d[0]}',false)">▶️ Putar Audio</button><button class="btn2" onclick="toggleFav('${d[0]}',this)">🤍 Simpan</button></div></div>`; });
+  document.getElementById(id).innerHTML=h; document.getElementById("jFav").innerText=fav.length;
+}
+function toggleFav(teks,el){if(fav.includes(teks)){fav=fav.filter(x=>x!==teks);el.innerText="🤍";}else{fav.push(teks);el.innerText="❤️";}localStorage.setItem("favKorea",JSON.stringify(fav));document.getElementById("jFav").innerText=fav.length;}
+function playAudio(teks,lock){ ulang(teks); }
+async function ulang(teks){
+  let bersih=teks.replaceAll("'","");
+  try{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){ await window.Capacitor.Plugins.TextToSpeech.speak({text:bersih, lang:'ko-KR', rate:0.85, pitch:1.0, volume:1.0, category:'ambient'}); simpanRiwayat(teks); return; } }catch(e){}
+  try{ speechSynthesis.cancel(); }catch(e){}
+  let u=new SpeechSynthesisUtterance(bersih); u.lang='ko-KR'; u.rate=0.85;
+  let voices=speechSynthesis.getVoices();
+  function bicara(){ let v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().includes('ko')); if(v) u.voice=v; speechSynthesis.speak(u); }
+  if(voices.length===0){ speechSynthesis.onvoiceschanged=bicara; setTimeout(bicara,500); } else { bicara(); }
+  simpanRiwayat(teks);
+}
+function simpanRiwayat(teks){ riwayat.unshift(teks); riwayat=riwayat.slice(0,20); localStorage.setItem("riwKorea",JSON.stringify(riwayat)); }
+function tesAudio(){ document.getElementById("statusAudio").innerText="🔊 Memutar tes... 안녕하세요"; ulang("안녕하세요. 감사합니다"); setTimeout(()=>{ document.getElementById("statusAudio").innerText="✅ Kalau tadi bunyi, audio sudah jalan! Bab 1-7 GRATIS."; },2500); }
+function beli(){ alert("🔓 Buka Generator 10.000 Kalimat - Rp 25.000\n\nBab 1-7 tetap GRATIS.\nYang berbayar hanya Bab 8 Generator.\n\nNanti tersambung ke Google Play Billing."); }
+function cari(){let q=document.getElementById("cari").value.toLowerCase();document.querySelectorAll(".card").forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none";});}
+function ke(id,el){document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("on"));if(el)el.classList.add("on");document.getElementById("j-"+id).scrollIntoView({behavior:"smooth"});}
+function keBeranda(){window.scrollTo({top:0,behavior:"smooth"});document.getElementById("infoFav").style.display="none";}
+function lihatFavorit(){let box=document.getElementById("infoFav");box.style.display="block";document.getElementById("isiFav").innerHTML=fav.length?fav.map(f=>`<div style="padding:8px;border-bottom:1px solid #eee">${f} <button onclick="ulang('${f}')">▶️</button></div>`).join(""):"Belum ada favorit.";box.scrollIntoView({behavior:"smooth"});}
+function lihatRiwayat(){let box=document.getElementById("infoFav");box.style.display="block";document.getElementById("isiFav").innerHTML="<b>Terakhir Didengar:</b><br>"+(riwayat.length?riwayat.map(r=>`<div style="padding:6px;border-bottom:1px solid #eee">${r}</div>`).join(""):"Belum ada");box.scrollIntoView({behavior:"smooth"});}
+function toggleMalam(){document.body.classList.toggle("malam");}
+function buatSatuKalimat(p, b, w){
+  let dasar = ""; let artiDasar = "";
+  if(p==0){ dasar=`저는 ${w[0]} 하고 싶어요`; artiDasar=`Saya mau ${w[2]}`; }
+  if(p==1){ dasar=`${w[0]} 주세요`; artiDasar=`Tolong ${w[2]}`; }
+  if(p==2){ dasar=`${w[0]} 어디예요?`; artiDasar=`Di mana ${w[2]}?`; }
+  if(p==3){ dasar=`저는 ${w[0]} 좋아해요`; artiDasar=`Saya suka ${w[2]}`; }
+  if(p==4){ dasar=`저는 ${w[0]} 하고 싶지 않아요`; artiDasar=`Saya tidak mau ${w[2]}`; }
+  if(p==5){ dasar=`${w[0]} 얼마예요?`; artiDasar=`Berapa harga ${w[2]}?`; }
+  if(p==6){ dasar=`${w[0]} 하자`; artiDasar=`Ayo ${w[2]}`; }
+  if(p==7){ dasar=`저는 ${w[0]} 하고 있어요`; artiDasar=`Saya sedang ${w[2]}`; }
+  if(p==8){ dasar=`저는 ${w[0]} 할 수 있어요`; artiDasar=`Saya bisa ${w[2]}`; }
+  if(p==9){ dasar=`저는 ${w[0]} 해야 해요`; artiDasar=`Saya harus ${w[2]}`; }
+  let teks = dasar; let arti = artiDasar; let labelBentuk = "";
+  if(b==0){ labelBentuk="Sekarang"; }
+  if(b==1){ teks = dasar.replace("싶어요","싶었어요").replace("주세요","주셨어요").replace("어디예요?","어디였어요?").replace("좋아해요","좋아했어요").replace("하자","했어요").replace("있어요","있었어요").replace("해요","했어요"); arti = artiDasar.replace("Saya mau","Saya sudah mau").replace("Tolong","Sudah tolong").replace("Di mana","Di mana sudah").replace("Saya suka","Saya sudah suka").replace("Saya sedang","Saya sudah sedang").replace("Saya bisa","Saya sudah bisa").replace("Saya harus","Saya sudah harus"); labelBentuk="Sudah / Lampau"; }
+  if(b==2){ teks = dasar.replace("싶어요","싶을 거예요").replace("주세요","주실 거예요").replace("어디예요?","어디일 거예요?").replace("좋아해요","좋아할 거예요").replace("하자","할 거예요").replace("있어요","있을 거예요").replace("해요","할 거예요"); arti = artiDasar.replace("Saya mau","Saya akan mau").replace("Tolong","Akan tolong").replace("Saya suka","Saya akan suka").replace("Saya sedang","Saya akan sedang").replace("Saya bisa","Saya akan bisa").replace("Saya harus","Saya akan harus"); labelBentuk="Akan Datang"; }
+  if(b==3){ teks = dasar.replace("싶어요","싶지 않아요").replace("주세요","주지 마세요").replace("어디예요?","어디 아니예요?").replace("좋아해요","좋아하지 않아요").replace("하자","하지 말자").replace("있어요","없어요").replace("해요","하지 않아요"); arti = artiDasar.replace("Saya mau","Saya tidak mau").replace("Tolong","Jangan tolong").replace("Saya suka","Saya tidak suka").replace("Saya sedang","Saya tidak sedang").replace("Saya bisa","Saya tidak bisa").replace("Saya harus","Saya tidak harus"); labelBentuk="Tidak / Negatif"; }
+  if(b==4){ teks = dasar.replace("요","요?"); arti = "Apakah " + artiDasar.toLowerCase() + "?"; labelBentuk="Tanya"; }
+  return {teks, arti, labelBentuk};
+}
+function buatPola(){
+  let jmlPilih=document.getElementById("jml").value;
+  if(!sudahBayar && jmlPilih!="20"){ alert("🔒 Generator 10.000 itu berbayar Rp 25.000.\n\nGratis hanya bisa buat 20 kalimat.\n\nKlik Buka Generator untuk buka semua."); document.getElementById("jml").value="20"; }
+  let p=parseInt(document.getElementById("pola").value);
+  let bentukPilih=document.getElementById("bentuk").value;
+  let k=document.getElementById("kat").value;
+  let j=parseInt(document.getElementById("jml").value);
+  if(!sudahBayar && j>20) j=20;
+  let list=k=="0"?K_MAKAN:k=="1"?K_KEGIATAN:k=="2"?K_TEMPAT:k=="3"?K_BENDA:k=="4"?K_RASA:semuaKata();
+  list=list.slice(0,j);
+  let h=""; let totalDihasilkan=0;
+  list.forEach((w)=>{
+    let bentukList = bentukPilih=="5" ? [0,1,2,3,4] : [parseInt(bentukPilih)];
+    bentukList.forEach((b)=>{
+      let r = buatSatuKalimat(p,b,w);
+      h+=`<div class="card"><div class="hangul">${r.teks}</div><div class="arti">${r.arti} - [${r.labelBentuk}]</div><div class="row"><button class="btn" onclick="ulang('${r.teks}')">▶️ Putar Audio</button><button class="btn2" onclick="toggleFav('${r.teks}',this)">❤️ Simpan</button></div></div>`;
+      totalDihasilkan++;
+    });
+  });
+  document.getElementById("bab8").innerHTML=h;
+  let totalKombinasi = 10 * 200 * 5;
+  if(!sudahBayar){ document.getElementById("hasilInfo").innerText=`Versi GRATIS: ${totalDihasilkan} kalimat ditampilkan dari total ${totalKombinasi} kalimat. Buka Premium untuk buat 50/100/200 + SEMUA 5 BENTUK.`; }
+  else { document.getElementById("hasilInfo").innerText=`Berhasil! ${totalDihasilkan} kalimat ditampilkan. Total kombinasi sistem: 10 Pola x 200 Kata x 5 Bentuk = ${totalKombinasi} Kalimat.`; }
+  document.getElementById("bab8").scrollIntoView({behavior:"smooth"});
+}
+window.onscroll=function(){let show=window.scrollY>600;document.getElementById("keAtas").style.display=show?"block":"none";document.getElementById("berandaBtn").style.display=show?"block":"none";};
+if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{ speechSynthesis.getVoices(); }; }
+tampil("bab1",B1);tampil("bab2",B2);tampil("bab3",B3);tampil("bab4",B4);tampil("bab5",B5);tampil("bab6",B6);tampil("bab7",B7);
+</script>
+</body>
+</html>

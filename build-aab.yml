@@ -1,0 +1,33 @@
+name: Build Signed AAB Kamus Korea
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+            - uses: actions/setup-java@v4
+        with: { java-version: 17, distribution: 'temurin' }
+            - run: npm install
+            - run: npx cap add android || true
+            - run: npx cap sync android
+            - name: Decode Keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/kamus-korea.keystore
+            - name: Build Signed AAB
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease -Pandroid.injected.signing.store.file=app/kamus-korea.keystore -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=$KEY_ALIAS -Pandroid.injected.signing.key.password=$KEY_PASSWORD
+            - uses: actions/upload-artifact@v4
+        with:
+          name: kamus-korea-signed-aab
+          path: android/app/build/outputs/bundle/release/*.aab

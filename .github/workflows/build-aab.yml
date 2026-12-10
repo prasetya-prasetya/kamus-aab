@@ -23,6 +23,10 @@ jobs:
           cp icon-512.png www/icon-512.png || true
           ls -la www/
       - run: npx cap sync android
+      - name: Naikkan minSdk ke 26
+        run: |
+          sed -i 's/minSdkVersion 23/minSdkVersion 26/g; s/minSdk 23/minSdk 26/g' android/app/build.gradle
+          grep -n minSdk android/app/build.gradle || true
       - name: Buat Keystore Otomatis
         run: |
           keytool -genkeypair -keystore android/app/kamus-korea.keystore -alias kamuskey -keyalg RSA -keysize 2048 -validity 3650 -storepass MBS12345 -keypass MBS12345 -dname "CN=MBS"

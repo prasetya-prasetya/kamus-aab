@@ -1,46 +1,46 @@
-name: Build Signed AAB Kamus Korea
+name: Build AAB
+
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - uses: actions/setup-java@v4
-        with: { java-version: 21, distribution: 'temurin' }
-      - run: npm install --legacy-peer-deps
-      - run: npx cap add android || true
-      - name: Siapkan Folder www
-        run: |
-          mkdir -p www
-          cp index.html www/index.html
-          cp manifest.webmanifest www/manifest.webmanifest || true
-          cp sw.js www/sw.js || true
-          cp privacy.html www/privacy.html || true
-          cp icon-192.png www/icon-192.png || true
-          cp icon-512.png www/icon-512.png || true
-          ls -la www/
-      - run: npx cap sync android
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install deps
+        run: npm ci
+
       - name: Naikkan minSdk ke 26
         run: |
-          sed -i 's/minSdkVersion 23/minSdkVersion 26/g; s/minSdk 23/minSdk 26/g' android/app/build.gradle
-          grep -n minSdk android/app/build.gradle || true
-      - name: Buat Keystore Otomatis
+          sed -i -E 's/(minSdk(Version)?[[:space:]]*=?[[:space:]]*)23/\126/g' android/app/build.gradle
+          grep -n "minSdk" android/app/build.gradle || true
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build AAB
         run: |
-          keytool -genkeypair -keystore android/app/kamus-korea.keystore -alias kamuskey -keyalg RSA -keysize 2048 -validity 3650 -storepass MBS12345 -keypass MBS12345 -dname "CN=MBS"
-          ls -lh android/app/*.keystore
-          echo "=== COPY BASE64 INI ==="
-          base64 -w 0 android/app/kamus-korea.keystore
-          echo ""
-      - name: Build Signed AAB
-        run: |
-          ls -lh android/app/*.keystore
+          npx cap sync android
           cd android
-          chmod +x gradlew
-          ./gradlew bundleRelease -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/android/app/kamus-korea.keystore -Pandroid.injected.signing.store.password=MBS12345 -Pandroid.injected.signing.key.alias=kamuskey -Pandroid.injected.signing.key.password=MBS12345
-      - uses: actions/upload-artifact@v4
+          ./gradlew bundleRelease
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
         with:
           name: kamus-korea-signed-aab
-          path: android/app/build/outputs/bundle/release/*.aab
+          path: android/app/build/outputs/bundle/release/app-release.aab

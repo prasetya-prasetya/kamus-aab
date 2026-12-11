@@ -41,11 +41,8 @@ jobs:
 
       - name: Naikkan minSdk ke 26
         run: |
-          echo "=== SEBELUM ==="
-          grep -rn "minSdk" android/ || true
           sed -i -E 's/(minSdk(Version)?[[:space:]]*=?[[:space:]]*)23/\126/g' android/app/build.gradle android/variables.gradle || true
           sed -i -E 's/minSdkVersion[[:space:]]*=?[[:space:]]*23/minSdkVersion = 26/g' android/variables.gradle || true
-          echo "=== SESUDAH ==="
           grep -rn "minSdk" android/ || true
 
       - name: Build AAB
@@ -53,8 +50,20 @@ jobs:
           cd android
           ./gradlew bundleRelease
 
+      - name: Sign AAB
+        run: |
+          keytool -genkeypair -v -keystore upload-keystore.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 -storepass kamus123 -keypass kamus123 -dname "CN=Kamus Korea, OU=Dev, O=Kamus Korea, L=Bandar Lampung, ST=Lampung, C=ID"
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore upload-keystore.jks -storepass kamus123 -keypass kamus123 android/app/build/outputs/bundle/release/app-release.aab upload
+          jarsigner -verify android/app/build/outputs/bundle/release/app-release.aab || true
+
       - name: Upload AAB
         uses: actions/upload-artifact@v4
         with:
           name: kamus-korea-signed-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Upload Keystore - PENTING DISIMPAN!
+        uses: actions/upload-artifact@v4
+        with:
+          name: upload-keystore-PENTING
+          path: upload-keystore.jks

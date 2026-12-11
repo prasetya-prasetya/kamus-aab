@@ -25,6 +25,15 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Siapkan www
+        run: |
+          mkdir -p www
+          if [ ! -f www/index.html ] && [ -f index.html ]; then cp index.html www/index.html; fi
+          if [ -d css ]; then cp -r css www/; fi
+          if [ -d js ]; then cp -r js www/; fi
+          if [ -d assets ]; then cp -r assets www/; fi
+          ls -la www/
+
       - name: Sync Android
         run: |
           if [ ! -d android ]; then npx cap add android; fi

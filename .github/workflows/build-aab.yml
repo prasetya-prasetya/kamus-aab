@@ -25,6 +25,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Build Web
+        run: npm run build
+
       - name: Sync Android
         run: |
           if [ ! -d android ]; then npx cap add android; fi

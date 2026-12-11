@@ -41,8 +41,12 @@ jobs:
 
       - name: Naikkan minSdk ke 26
         run: |
-          sed -i -E 's/(minSdk(Version)?[[:space:]]*=?[[:space:]]*)23/\126/g' android/app/build.gradle
-          grep -n "minSdk" android/app/build.gradle || true
+          echo "=== SEBELUM ==="
+          grep -rn "minSdk" android/ || true
+          sed -i -E 's/(minSdk(Version)?[[:space:]]*=?[[:space:]]*)23/\126/g' android/app/build.gradle android/variables.gradle || true
+          sed -i -E 's/minSdkVersion[[:space:]]*=?[[:space:]]*23/minSdkVersion = 26/g' android/variables.gradle || true
+          echo "=== SESUDAH ==="
+          grep -rn "minSdk" android/ || true
 
       - name: Build AAB
         run: |

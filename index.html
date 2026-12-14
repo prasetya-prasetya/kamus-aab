@@ -62,7 +62,23 @@ function play(teks,lock){ if(lock){beli();return;}
 }
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8MturNRotErbtSoyCxODEgZOk-zXfJjtmbr1xXadI_8u6RCkFusMDn4BklZ8Odhu1/exec";
 function getDeviceId(){ let d = localStorage.getItem("deviceId"); if(!d){ d = "HP-" + Math.random().toString(36).slice(2,10).toUpperCase() + Date.now().toString().slice(-4); localStorage.setItem("deviceId", d); } return d; }
-async function aktivasi(){ let kode = document.getElementById("kodeInput").value.trim().toUpperCase(); let wa = document.getElementById("waInput").value.trim(); let msg = document.getElementById("pesanAktivasi"); if(!kode){ msg.textContent = "Masukkan dulu kode aktivasi Kakak."; return; } msg.textContent = "Mengecek kode..."; try{ let url = SCRIPT_URL + "?action=cek&kode=" + encodeURIComponent(kode) + "&device=" + encodeURIComponent(getDeviceId()) + "&wa=" + encodeURIComponent(wa); let res = await fetch(url); let data = await res.json(); if(data.ok){ localStorage.setItem("kodeAktivasi", kode); document.getElementById("lockScreen").style.display = "none"; document.getElementById("mainApp").style.display = "block"; tampilkan(); } else { msg.textContent = data.msg || "Kode tidak valid."; } }catch(e){ msg.textContent = "Tidak ada internet / URL Apps Script belum diganti."; } }
+function aktivasi(){
+  var kode = document.getElementById("kodeInput").value.trim().toUpperCase();
+  var msg = document.getElementById("pesanAktivasi");
+  if(!kode){ msg.textContent = "Masukkan dulu kode aktivasi Kak"; return; }
+  var waEl = document.getElementById("waInput") || document.getElementById("wa");
+  var wa = waEl ? waEl.value.trim() : "";
+  var cb = "cb" + Date.now();
+  window[cb] = function(data){
+    if(data.ok){ localStorage.setItem("kodeAktivasi", kode); tampilkan(); document.getElementById("lockScreen").style.display = "none"; }
+    else { msg.textContent = data.msg || "Kode tidak valid."; }
+    delete window[cb];
+  };
+  var s = document.createElement("script");
+  s.src = SCRIPT_URL + "?action=cek&kode=" + encodeURIComponent(kode) + "&device=" + encodeURIComponent(getDeviceId()) + "&wa=" + encodeURIComponent(wa) + "&callback=" + cb;
+  document.body.appendChild(s);
+}
+
 function beli(){ document.getElementById("lockScreen").style.display="block"; document.getElementById("mainApp").style.display="none"; window.scrollTo({top:0,behavior:'smooth'}); }
 function cekSudahAktivasi(){ let kode = localStorage.getItem("kodeAktivasi"); if(kode){ document.getElementById("kodeInput").value = kode; aktivasi(); } }
 function cari(){ let q=document.getElementById("cari").value.toLowerCase(); document.querySelectorAll(".card").forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none"; }); }

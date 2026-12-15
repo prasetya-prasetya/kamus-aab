@@ -2174,18 +2174,17 @@ tambah("BAB 21: CUACA, MUSIM & ALAM",[
 ["내일 날씨가 어때요?","Naeil nalssiga eottaeyo","Cuaca besok bagaimana?","naeil nalssiga eottaeyo"],
 ["내일은 맑을 거예요","Naeireun malgeul geoyeyo","Besok akan cerah","naeireun malgeul geoyeyo"],
 ["주말에 비가 올 거예요","Jumare biga ol geoyeyo","Akhir pekan akan hujan","jumare biga ol geoyeyo"],
-]);// URUTAN 21 - TOMBOL HOME & PANAH KE ATAS
+]);// URUTAN 21 - TOMBOL  & PANAH KE ATAS
 let tombolHome = document.createElement("button");
 tombolHome.innerHTML = "🏠 Home";
+tombolHome.style.cssText = "position:fixed;left:14px;bottom:20px;z-index:999;background:#222;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:bold";
 tombolHome.onclick = function(){
-document.getElementById("cari").value = "";
-cari();
-window.scrollTo({top:0, behavior:"smooth"});
+  var c = document.getElementById("cari");
+  if(c){ c.value = ""; }
+  if(typeof cari === "function"){ try{ cari(); }catch(e){} }
+  window.scrollTo({top:0, behavior:"smooth"});
 };
-document.body.appendChild(tombolHome);
-
-
-  
+document.body.appendChild(tombolHome);  
   let tombolAtas = document.createElement("button");
 tombolAtas.innerHTML = "⬆️ Atas";
 tombolAtas.style.cssText = "position:fixed;right:14px;bottom:145px;z-index:999;background:#ff2d55;color:#fff;border:none;padding:12px 14px;border-radius:50px;font-size:14px;font-weight:bold;box-shadow:0 3px 10px rgba(0,0,0,0.3);display:none";

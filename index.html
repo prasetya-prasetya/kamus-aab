@@ -22,7 +22,7 @@ body{font-family:Arial,sans-serif;margin:0;background:#fff5f5;color:#222;padding
 .btn-lock{background:#999}
 .buy{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;border-top:1px solid #ddd;text-align:center}
 .buy button{background:#ff2d55;color:#fff;border:none;padding:13px 20px;border-radius:25px;font-size:16px;font-weight:bold;width:100%}
-</style>
+</>
 </head>
 <body>
 <div id="mainApp" style="display:block">
@@ -2177,11 +2177,10 @@ tambah("BAB 21: CUACA, MUSIM & ALAM",[
 ]);// URUTAN 21 - TOMBOL HOME & PANAH KE ATAS
 let tombolHome = document.createElement("button");
 tombolHome.innerHTML = "🏠 Home";
-tombolHome.style.cssText = "position:fixed;right:14px;bottom:90px;z-index:999;background:#222;color:#fff;border:none;padding:12px 14px;border-radius:50px;font-size:14px;font-weight:bold;box-shadow:0 3px 10px rgba(0,0,0,0.3)";
 tombolHome.onclick = function(){
-  document.getElementById("cari").value = "";
-  cari();
-  window.scrollTo({top:0, behavior:"smooth"});
+document.getElementById("cari").value = "";
+cari();
+window.scrollTo({top:0, behavior:"smooth"});
 };
 document.body.appendChild(tombolHome);
 

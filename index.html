@@ -79,7 +79,7 @@ function aktivasi(){
   document.body.appendChild(s);
 }
 
-function beli(){ document.getElementById("lockScreen").style.display="block"; document.getElementById("mainApp").style.display="none"; window.scrollTo({top:0,behavior:'smooth'}); }
+function bukaAktivasi(){ document.getElementById("lockScreen").style.display="block"; document.getElementById("mainApp").style.display="none"; window.scrollTo({top:0,behavior:'smooth'}); }
 function cekSudahAktivasi(){ let kode = localStorage.getItem("kodeAktivasi"); if(kode){ document.getElementById("kodeInput").value = kode; aktivasi(); } }
 function cari(){ let q=document.getElementById("cari").value.toLowerCase(); document.querySelectorAll(".card").forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none"; }); }
 function tampilkan(){
@@ -6063,7 +6063,6 @@ kamusGen["mengunggah"] = "업로드해요";
 kamusGen["upload"] = "업로드";
 kamusGen["postingan"] = "게시물";
 kamusGen["postingan baru"] = "새로운 게시물";
-terbaru para pemahaman
 
 function buatKalimat(){
   let a = document.getElementById("kata1").value || "";

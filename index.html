@@ -26,7 +26,7 @@ body{font-family:Arial,sans-serif;margin:0;background:#fff5f5;color:#222;padding
 <body>
 <div id="mainApp" style="display:block">
 <div class="header"><h1>🇰🇷 Kamus Belajar Bahasa Korea ber-Audio + Generator Kalimat</h1><p>Beribu-ribu Kata + Audio + Generator Kalimat | Promo Rp 19.000</p></div>
-<div class="search"><input type="text" id="cari" placeholder="Cari: makan, ibu, satu..." onkeyup="cari()"></div>
+<div id="menuBAB" style="padding:12px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;position:sticky;top:60px;background:#fff5f5;z-index:10"></div>
 <div id="list" class="bab"></div>
 <script>
 let allData=[];
@@ -39,6 +39,25 @@ function play(teks,lock){ if(lock){beli();return;}
 }
 function beli(){ }
 function cari(){ let q=document.getElementById("cari").value.toLowerCase(); document.querySelectorAll(".card").forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none"; }); }
+function buatMenuBAB(){
+  let sudah = [];
+  let html = "";
+  for(let i=0; i<allData.length; i++){
+    let bab = allData[i][0];
+    if(sudah.indexOf(bab) === -1){
+      sudah.push(bab);
+      let label = bab.replace("BAB ","BAB ").split(":")[0];
+      html += `<button onclick="lompatBAB('${bab.replace(/'/g,"")}')" style="background:#fff;border:1px solid #ff2d55;color:#ff2d55;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap">${label}</button>`;
+    }
+  }
+  document.getElementById("menuBAB").innerHTML = html;
+}
+function lompatBAB(nama){
+  let semua = document.querySelectorAll("#list h2");
+  for(let h of semua){
+    if(h.textContent === nama){ h.scrollIntoView({behavior:'smooth'}); break; }
+  }
+}
 function tampilkan(){
 let html=""; let babSekarang="";
 allData.forEach((d,i)=>{
@@ -6221,6 +6240,7 @@ tambah("BAB PERCAKAPAN SEHARI-HARI - SELAMAT PAGI, TERIMA KASIH, MAAF",[
 ["잘 자요","Jal jayo","Selamat tidur","jal jayo"],
 ]);
 tampilkan();
+buatMenuBAB();
 </script>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:90px;right:12px;background:#222;color:#fff;border:none;padding:12px 14px;border-radius:50%;font-size:18px;z-index:999">⬆️</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:90px;left:12px;background:#ff2d55;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;z-index:999">🏠 Home</button>
 </div>

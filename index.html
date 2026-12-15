@@ -2181,7 +2181,6 @@ tombolHome.style.cssText = "position:fixed;left:14px;bottom:20px;z-index:999;bac
 tombolHome.onclick = function(){
   var c = document.getElementById("cari");
   if(c){ c.value = ""; }
-  if(typeof cari === "function"){ try{ cari(); }catch(e){} }
   window.scrollTo({top:0, behavior:"smooth"});
 };
 document.body.appendChild(tombolHome);  

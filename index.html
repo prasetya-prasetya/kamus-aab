@@ -26,7 +26,7 @@ body{font-family:Arial,sans-serif;margin:0;background:#fff5f5;color:#222;padding
 </head>
 <body>
 <div id="mainApp" style="display:block">
-<div class="header"><h1>🇰🇷 Kamus Belajar Bahasa Korea ber-Audio + Generator Kalimat</h1><p>Beribu-ribu Kata + Audio + Generator Kalimat | Promo Rp 19.000</p></div>
+<div class="header"><h1>🇰🇷 Kamus Belajar Bahasa Korea ber-Audio + Generator Kalimat</h1><p>Beribu-ribu Kata + Audio + Generator Kalimat </p></div>
 <div id="menuBAB" style="padding:12px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;position:sticky;top:60px;background:#fff5f5;z-index:10"></div>
 <div id="list" class="bab"></div>
 <script>
@@ -64,7 +64,7 @@ let html=""; let babSekarang="";
 allData.forEach((d,i)=>{
 if(d[0]!==babSekarang){ babSekarang=d[0]; html+=`<h2>${babSekarang}</h2>`; }
 let terkunci = false;
-html+=`<div class="card"><div class="hangul">${d[1]}</div><div class="latin">${d[2]}</div><div class="arti">${d[3]}</div><button class="btn ${terkunci?'btn-lock':''}" onclick="play('${d[1]}')">${terkunci?'🔒 Beli Rp 19.000':'▶️ Putar Audio'}</button></div>`;
+html+=`<div class="card"><div class="hangul">${d[1]}</div><div class="latin">${d[2]}</div><div class="arti">${d[3]}</div><button class="btn ${terkunci?'btn-lock':''}" onclick="play('${d[1]}')">${terkunci?'🔒':'▶️ Putar Audio'}</button></div>`;
 });
 document.getElementById("list").innerHTML=html;
 }
@@ -4687,7 +4687,7 @@ tambah("BAB 40: PENUTUP 4000 - KATA SUPER SERING DIPAKAI",[
 ["행복하세요","Haengbokhaseyo","Semoga bahagia","haengbokhaseyo"],
 ["건강하세요","Geonganghaseyo","Sehat selalu","geonganghaseyo"],
 ["조심하세요","Josimhaseyo","Hati-hati","josimhaseyo"],
-]);// URUTAN 41 - GENERATOR KALIMAT + HARGA Rp19.000
+]);// URUTAN 41 - GENERATOR KALIMAT 
 let boxGen = document.createElement("div");
 boxGen.innerHTML = "<div style='background:#e8f5ff;border:2px solid #2196F3;padding:14px;border-radius:12px;margin:12px'><b>✨ GENERATOR KALIMAT - Gabung Kata Sendiri</b><br><small>Pilih kata, gabung jadi kalimat Korea sesuai kebutuhan kamu</small><br><br><input id='kata1' placeholder='Kata 1: misal 나 (saya)' style='width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc'><input id='kata2' placeholder='Kata 2: misal 밥 (nasi)' style='width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc'><input id='kata3' placeholder='Kata 3: misal 먹어요 (makan)' style='width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc'><button onclick='buatKalimat()' style='background:#2196F3;color:#fff;border:none;padding:12px;width:100%;border-radius:8px;font-weight:bold;margin-top:6px'>✨ Buat Kalimat + 🔊 Dengarkan</button><div id='hasilGen' style='background:#fff;padding:12px;border-radius:8px;margin-top:10px;font-size:18px;font-weight:bold;text-align:center'>Hasilnya muncul di sini</div><div style='text-align:center;margin-top:8px;font-size:12px;color:#666'>Contoh: 나 + 밥 + 먹어요 = Saya makan nasi</div></div>";
 document.body.insertBefore(boxGen, document.body.firstChild);
@@ -6243,7 +6243,7 @@ tambah("BAB PERCAKAPAN SEHARI-HARI - SELAMAT PAGI, TERIMA KASIH, MAAF",[
 tampilkan();
 buatMenuBAB();
 </script>
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:90px;left:12px;background:#ff2d55;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;z-index:999">🏠 Home</button>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:20px;left:12px;background:#ff2d55;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;z-index:999">🏠 Home</button>
 </div>
 </body>
 </html>

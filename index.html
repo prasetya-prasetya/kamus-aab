@@ -6245,5 +6245,12 @@ buatMenuBAB();
 </script>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:20px;left:12px;background:#ff2d55;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;z-index:999">🏠 Home</button>
 </div>
+<script>
+document.querySelectorAll('button').forEach(b=>{
+  if(b.textContent.includes('Home')){
+    b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  }
+});
+</script>  
 </body>
 </html>

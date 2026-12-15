@@ -70,7 +70,7 @@ function aktivasi(){
   var wa = waEl ? waEl.value.trim() : "";
   var cb = "cb" + Date.now();
   window[cb] = function(data){
-    if(data.ok){ localStorage.setItem("kodeAktivasi", kode); tampilkan(); document.getElementById("lockScreen").style.display = "none"; }
+    if(data.ok){ localStorage.setItem("kodeAktivasi", kode); tampilkan(); document.getElementById("lockScreen").style.display = "none"; document.getElementById("mainApp").style.display = "block"; window.scrollTo({top:0,behavior:'smooth'}); }
     else { msg.textContent = data.msg || "Kode tidak valid."; }
     delete window[cb];
   };
@@ -80,6 +80,7 @@ function aktivasi(){
 }
 
 function bukaAktivasi(){ document.getElementById("lockScreen").style.display="block"; document.getElementById("mainApp").style.display="none"; window.scrollTo({top:0,behavior:'smooth'}); }
+function beli(){ bukaAktivasi(); }
 function cekSudahAktivasi(){ let kode = localStorage.getItem("kodeAktivasi"); if(kode){ document.getElementById("kodeInput").value = kode; aktivasi(); } }
 function cari(){ let q=document.getElementById("cari").value.toLowerCase(); document.querySelectorAll(".card").forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none"; }); }
 function tampilkan(){
